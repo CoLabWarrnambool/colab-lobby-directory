@@ -45,7 +45,6 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 .lead-tenant .studio-direction{margin:.5em 0 0;color:#c8c8c8;font-size:clamp(14px,1.65vw,26px);line-height:1.22}
 .lead-tenant .studio-direction{margin-top:.9em}
 .studio-direction .stair-turn{display:inline-block;width:1.95em;height:.87em;vertical-align:-.06em;margin-right:.26em}
-.weather-row td.forecast:nth-child(4),.weather-row .now-reading{font-weight:700}
 </style>
 </head>
 <body>
@@ -98,6 +97,12 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
     var currentForecast = footer.getAttribute('data-forecast-date') === today;
     for (var i = 0; i < fields.length; i++) fields[i].hidden = !currentForecast;
     unavailable.hidden = currentForecast;
+    var maxCell = fields[2], maxText = maxCell ? maxCell.textContent : "";
+    if (maxText.indexOf("Max ") === 0) {
+      maxCell.textContent = "";
+      maxCell.appendChild(document.createElement("strong")).textContent = "Max";
+      maxCell.appendChild(document.createTextNode(maxText.slice(3)));
+    }
   } catch (e) {}
   setTimeout(function () { window.location.reload(); }, 60000 - (Date.now() % 60000) + 250);
 }());
@@ -113,7 +118,9 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
     var r=data.reading, now=Date.now();
     if(!r||typeof r.temperature!=='number'||!isFinite(r.temperature)||typeof r.observed_at!=='number'||now-r.observed_at>4500000||r.observed_at-now>120000)return;
     var tempDisplay=r.temperature.toFixed(1);
-    field.textContent='Now '+tempDisplay+'°C';
+    field.textContent='';
+    field.appendChild(document.createElement('strong')).textContent='Now';
+    field.appendChild(document.createTextNode(' '+tempDisplay+'°C'));
     field.setAttribute('aria-label',(r.estimated?'Current temperature estimate: ':'Current temperature: ')+tempDisplay+' degrees Celsius');
     field.hidden=false;
   }).catch(function(){});
