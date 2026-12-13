@@ -55,6 +55,18 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 .desk-action:focus-visible{outline:2px solid #fff;outline-offset:5px}
 @media(max-width:640px){.desk-notice{margin:1rem 0 .75rem;padding-top:.65rem}.desk-action svg{width:102px}}
 </style>
+<link rel="preconnect" href="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site" crossorigin>
+<script id="colab-temperature-start" src="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature-start.js" crossorigin="anonymous" defer blocking="render"></script>
+<script>
+(function () {
+  var start=document.getElementById('colab-temperature-start');
+  function release(){start.removeAttribute('blocking');}
+  var timer=setTimeout(release,1800);
+  function finish(){clearTimeout(timer);release();}
+  start.addEventListener('load',finish,{once:true});
+  start.addEventListener('error',finish,{once:true});
+}());
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -119,20 +131,35 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 <script>
 (function () {
   var field=document.getElementById('temp-now');
-  if(!field||typeof fetch!=='function')return;
-  fetch('https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature',{credentials:'omit'}).then(function(res){
-    if(!res.ok)throw Error('Temperature unavailable');
-    return res.json();
-  }).then(function(data){
-    var r=data.reading, now=Date.now();
-    if(!r||typeof r.temperature!=='number'||!isFinite(r.temperature)||typeof r.observed_at!=='number'||now-r.observed_at>4500000||r.observed_at-now>120000)return;
+  if(!field)return;
+  var requested=false, lastObserved=0;
+  function paint(r,mode){
+    var now=Date.now();
+    if(!r||typeof r.temperature!=='number'||!isFinite(r.temperature)||r.temperature < -30||r.temperature > 60||!Number.isSafeInteger(r.observed_at)||now-r.observed_at>4500000||r.observed_at-now>120000||r.observed_at<lastObserved)return false;
     var tempDisplay=r.temperature.toFixed(1);
     field.textContent='';
     field.appendChild(document.createElement('strong')).textContent='Now';
     field.appendChild(document.createTextNode(' '+tempDisplay+'°C'));
     field.setAttribute('aria-label',(r.estimated?'Current temperature estimate: ':'Current temperature: ')+tempDisplay+' degrees Celsius');
+    field.setAttribute('data-reading-path',mode);
     field.hidden=false;
-  }).catch(function(){});
+    lastObserved=r.observed_at;
+    return true;
+  }
+  function backup(){
+    if(requested||typeof fetch!=='function')return;
+    requested=true;
+    fetch('https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature',{credentials:'omit'}).then(function(res){
+      if(!res.ok)throw Error('Temperature unavailable');
+      return res.json();
+    }).then(function(data){paint(data.reading,'backup');}).catch(function(){});
+  }
+  if(!paint(window.colabNowStart,'initial')){
+    document.addEventListener('colab-now-start',function(){if(!paint(window.colabNowStart,'initial'))backup();},{once:true});
+    var early=document.getElementById('colab-temperature-start');
+    if(early)early.addEventListener('error',backup,{once:true});
+    setTimeout(function(){if(field.hidden)backup();},1800);
+  }
 }());
 </script>
 </body>
