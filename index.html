@@ -29,7 +29,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 .tenants li{padding:.23em 0;border-bottom:1px solid #555}
 .tenants li:last-child{border-bottom:none}
 .footer{border-top:2px solid #999;padding-top:.8em;margin-top:auto;font-size:15px;font-size:1.8vw;font-weight:bold;letter-spacing:.09em}
-.weather-row table{width:100%;border-collapse:collapse;font-size:inherit}.weather-row td{vertical-align:middle;white-space:nowrap}.weather-row td:first-child{width:30%}.weather-row td:nth-child(2){width:29%}.weather-row td:nth-child(3){width:18%}.weather-row td:last-child{text-align:right}.weather-row img{width:1.85em;height:auto;vertical-align:middle;margin-right:.42em}.forecast{letter-spacing:0;font-weight:normal}
+.weather-row table{width:100%;border-collapse:collapse;font-size:inherit}.weather-row td{vertical-align:middle;white-space:nowrap}.weather-row td:first-child{width:30%}.weather-row td:nth-child(2){width:29%}.weather-row td:nth-child(3){width:18%}.weather-row td:nth-child(4),.weather-row td:last-child{text-align:right}.weather-row td[hidden]{display:none}.forecast-unavailable{font-weight:normal;letter-spacing:0;color:#bbb}.weather-row img{width:1.85em;height:auto;vertical-align:middle;margin-right:.42em}.forecast{letter-spacing:0;font-weight:normal}
 </style>
 </head>
 <body>
@@ -41,16 +41,37 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 <td class="left"><h1 class="lead">MPAA Studio</h1><p class="office">Studio office</p><p class="direction"><svg class="turn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 34" aria-hidden="true" focusable="false"><path d="M3 29h9v-7h9v-7h9V8h8m32 9H50m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>LEFT AT TOP OF STAIRS</p></td>
 <td class="right"><ul class="tenants"><li>Canterbury Creative House</li><li>APM Accounting &amp; Advisory</li><li>Arvest</li><li>Jem Archaeology</li><li>Loetis</li><li>RBS Building Surveyors</li><li>Regional Prosperity</li><li>Sandstone Advisory / CTR</li><li>Smith Land Consulting</li><li>Warrnambool Finance Co.</li></ul>
 </td></tr></table>
-<div class="footer weather-row" aria-label="Daily forecast"><table role="presentation"><tr><td><time datetime="2026-12-13">SUN 13 DEC</time> <span aria-hidden="true">·</span> <time id="directory-clock" class="clock" aria-label="Warrnambool local time"></time></td><td class="forecast"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABECAYAAAB+pTAYAAABcUlEQVR42u2c27HDIAwFgQaow/0XQwf+dwW+Hdwkw0NH0u63x0nOSih4GJcCAABZqSc/7Hme99M1vfeKAIPgs4qoasFnE1FVg88ionkIf+d9QwnYHVJECc1bONEkNI+hRJLQCvgWYFWNUbqADvAswLoKI3QBHeBVgEr1ee8COgABuaneWv++74/XXNdVEXA4dK8ypAXMBO9FhOwMWBl+KaWMMV4EGIWvLKFlCV9VwtS6uHoO7A5fcV7ICFAJ/7SM6ZuvkKAa/gkR5jPAQ/g7Z8e0gEwn2XZIaFS/rYQlArKd51wpYVkHIEFgCfpFgsflZ4eE5TMgWydIDuHee/1PRITql9mIfbtZixz6zCZt+9/QMcZLxRsJUH0Gn0IA4RsKIHxDAYQvNoThoACqnw4wYabwEEAHIACiCPB0KJYOgD0CMnaB3NNQliKBJSiLhNnf2ZS/XPTwSzn4yrJojylWFZdJhXqWwXwDAAAAAAAAAMf8AT0C0cwc2byrAAAAAElFTkSuQmCC">Partly cloudy</td><td class="forecast">Max 23°C</td><td class="forecast">40% chance of rain</td></tr></table></div>
+<div class="footer weather-row" aria-label="Daily forecast" data-forecast-date="2026-12-13"><table role="presentation"><tr><td><time id="directory-date"></time> <span aria-hidden="true">·</span> <time id="directory-clock" class="clock" aria-label="Warrnambool local time"></time></td><td class="forecast" hidden><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABECAYAAAB+pTAYAAABcUlEQVR42u2c27HDIAwFgQaow/0XQwf+dwW+Hdwkw0NH0u63x0nOSih4GJcCAABZqSc/7Hme99M1vfeKAIPgs4qoasFnE1FVg88ionkIf+d9QwnYHVJECc1bONEkNI+hRJLQCvgWYFWNUbqADvAswLoKI3QBHeBVgEr1ee8COgABuaneWv++74/XXNdVEXA4dK8ypAXMBO9FhOwMWBl+KaWMMV4EGIWvLKFlCV9VwtS6uHoO7A5fcV7ICFAJ/7SM6ZuvkKAa/gkR5jPAQ/g7Z8e0gEwn2XZIaFS/rYQlArKd51wpYVkHIEFgCfpFgsflZ4eE5TMgWydIDuHee/1PRITql9mIfbtZixz6zCZt+9/QMcZLxRsJUH0Gn0IA4RsKIHxDAYQvNoThoACqnw4wYabwEEAHIACiCPB0KJYOgD0CMnaB3NNQliKBJSiLhNnf2ZS/XPTwSzn4yrJojylWFZdJhXqWwXwDAAAAAAAAAMf8AT0C0cwc2byrAAAAAElFTkSuQmCC">Partly cloudy</td><td class="forecast" hidden>Max 23°C</td><td class="forecast" hidden>40% chance of rain</td><td id="forecast-unavailable" class="forecast-unavailable" colspan="3">Forecast not yet updated</td></tr></table></div>
 </div>
 <script>
 (function () {
   var clock = document.getElementById('directory-clock');
+  var date = document.getElementById('directory-date');
+  var footer = document.querySelector('.weather-row');
+  var fields = footer.querySelectorAll('td.forecast');
+  var unavailable = document.getElementById('forecast-unavailable');
   var now = new Date();
+  var zone = 'Australia/Melbourne';
   try {
-    clock.textContent = new Intl.DateTimeFormat('en-AU', {timeZone:'Australia/Melbourne',hour:'numeric',minute:'2-digit',hour12:true}).format(now).toLowerCase();
+    var parts = new Intl.DateTimeFormat('en-AU', {
+      timeZone:zone, weekday:'short', day:'numeric', month:'short', year:'numeric'
+    }).formatToParts(now).reduce(function (values, part) {
+      values[part.type] = part.value;
+      return values;
+    }, {});
+    var month = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(parts.month.slice(0,3).toLowerCase()) + 1;
+    if (!month) throw new Error('Unknown month');
+    var today = parts.year + '-' + ('0' + month).slice(-2) + '-' + ('0' + parts.day).slice(-2);
+    date.textContent = (parts.weekday + ' ' + parts.day + ' ' + parts.month.slice(0,3)).toUpperCase();
+    date.dateTime = today;
+    clock.textContent = new Intl.DateTimeFormat('en-AU', {
+      timeZone:zone, hour:'numeric', minute:'2-digit', hour12:true
+    }).format(now).toLowerCase();
     clock.dateTime = now.toISOString();
-  } catch (e) { clock.textContent = ''; }
+    var currentForecast = footer.getAttribute('data-forecast-date') === today;
+    for (var i = 0; i < fields.length; i++) fields[i].hidden = !currentForecast;
+    unavailable.hidden = currentForecast;
+  } catch (e) {}
   setTimeout(function () { window.location.reload(); }, 60000 - (Date.now() % 60000) + 250);
 }());
 </script>
