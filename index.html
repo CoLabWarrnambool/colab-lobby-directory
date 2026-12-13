@@ -54,6 +54,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 .desk-action span{font-size:clamp(14px,1.2vw,19px);line-height:1.2;white-space:nowrap}
 .desk-action:focus-visible{outline:2px solid #fff;outline-offset:5px}
 @media(max-width:640px){.desk-notice{margin:1rem 0 .75rem;padding-top:.65rem}.desk-action svg{width:102px}}
+.weather-row .now-image{width:5.5em;height:1.2em;margin:0;vertical-align:middle}
 </style>
 <link rel="preconnect" href="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site" crossorigin>
 <script id="colab-temperature-start" src="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature-start.js" crossorigin="anonymous" defer blocking="render"></script>
@@ -88,7 +89,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
     <li>Warrnambool Finance Co.</li>
   </ul>
 </main>
-<div class="footer weather-row" aria-label="Daily forecast" data-forecast-date="2026-12-14"><table role="presentation"><tr><td><time id="directory-date"></time> <span aria-hidden="true">·</span> <time id="directory-clock" class="clock" aria-label="Warrnambool local time"></time></td><td class="forecast" hidden><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABECAYAAAB+pTAYAAABcUlEQVR42u2c27HDIAwFgQaow/0XQwf+dwW+Hdwkw0NH0u63x0nOSih4GJcCAABZqSc/7Hme99M1vfeKAIPgs4qoasFnE1FVg88ionkIf+d9QwnYHVJECc1bONEkNI+hRJLQCvgWYFWNUbqADvAswLoKI3QBHeBVgEr1ee8COgABuaneWv++74/XXNdVEXA4dK8ypAXMBO9FhOwMWBl+KaWMMV4EGIWvLKFlCV9VwtS6uHoO7A5fcV7ICFAJ/7SM6ZuvkKAa/gkR5jPAQ/g7Z8e0gEwn2XZIaFS/rYQlArKd51wpYVkHIEFgCfpFgsflZ4eE5TMgWydIDuHee/1PRITql9mIfbtZixz6zCZt+9/QMcZLxRsJUH0Gn0IA4RsKIHxDAYQvNoThoACqnw4wYabwEEAHIACiCPB0KJYOgD0CMnaB3NNQliKBJSiLhNnf2ZS/XPTwSzn4yrJojylWFZdJhXqWwXwDAAAAAAAAAMf8AT0C0cwc2byrAAAAAElFTkSuQmCC">Partly cloudy</td><td class="forecast" hidden>20% chance of rain</td><td class="forecast" hidden>Max 21°C</td><td id="forecast-unavailable" class="forecast-unavailable" colspan="3">Forecast not yet updated</td><td id="temp-now" class="now-reading"><span data-joan-temp-probe="2026-12-14-am">Test 16.1°C</span></td></tr></table></div>
+<div class="footer weather-row" aria-label="Daily forecast" data-forecast-date="2026-12-14"><table role="presentation"><tr><td><time id="directory-date"></time> <span aria-hidden="true">·</span> <time id="directory-clock" class="clock" aria-label="Warrnambool local time"></time></td><td class="forecast" hidden><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABECAYAAAB+pTAYAAABcUlEQVR42u2c27HDIAwFgQaow/0XQwf+dwW+Hdwkw0NH0u63x0nOSih4GJcCAABZqSc/7Hme99M1vfeKAIPgs4qoasFnE1FVg88ionkIf+d9QwnYHVJECc1bONEkNI+hRJLQCvgWYFWNUbqADvAswLoKI3QBHeBVgEr1ee8COgABuaneWv++74/XXNdVEXA4dK8ypAXMBO9FhOwMWBl+KaWMMV4EGIWvLKFlCV9VwtS6uHoO7A5fcV7ICFAJ/7SM6ZuvkKAa/gkR5jPAQ/g7Z8e0gEwn2XZIaFS/rYQlArKd51wpYVkHIEFgCfpFgsflZ4eE5TMgWydIDuHee/1PRITql9mIfbtZixz6zCZt+9/QMcZLxRsJUH0Gn0IA4RsKIHxDAYQvNoThoACqnw4wYabwEEAHIACiCPB0KJYOgD0CMnaB3NNQliKBJSiLhNnf2ZS/XPTwSzn4yrJojylWFZdJhXqWwXwDAAAAAAAAAMf8AT0C0cwc2byrAAAAAElFTkSuQmCC">Partly cloudy</td><td class="forecast" hidden>20% chance of rain</td><td class="forecast" hidden>Max 21°C</td><td id="forecast-unavailable" class="forecast-unavailable" colspan="3">Forecast not yet updated</td><td id="temp-now" class="now-reading"><img class="now-image" src="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature.svg" width="110" height="24" loading="eager" fetchpriority="high" alt="" onerror="this.style.visibility='hidden'"></td></tr></table></div>
 </div>
 <script>
 (function () {
@@ -132,7 +133,6 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 (function () {
   var field=document.getElementById('temp-now');
   if(!field)return;
-  (function () { var marker=field.querySelector('[data-joan-temp-probe="2026-12-14-am"]'), end=Date.parse('2026-12-13T22:07:00Z'); if(!marker)return; function hide(){if(field.contains(marker))field.hidden=true;} if(Date.now()>=end)hide();else setTimeout(hide,end-Date.now()); }()); // JOAN_TEMP_PROBE_2026_12_14
   var requested=false, lastObserved=0;
   function paint(r,mode){
     var now=Date.now();
@@ -159,7 +159,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
     document.addEventListener('colab-now-start',function(){if(!paint(window.colabNowStart,'initial'))backup();},{once:true});
     var early=document.getElementById('colab-temperature-start');
     if(early)early.addEventListener('error',backup,{once:true});
-    setTimeout(function(){if(field.hidden)backup();},1800);
+    setTimeout(function(){if(!lastObserved)backup();},1800);
   }
 }());
 </script>
