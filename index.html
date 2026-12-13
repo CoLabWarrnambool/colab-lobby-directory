@@ -38,5 +38,14 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 </td></tr></table>
 <div class="footer weather-row" aria-label="Daily forecast"><table role="presentation"><tr><td><time datetime="2026-12-13">SUN 13 DEC</time></td><td class="forecast"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABECAYAAAB+pTAYAAABcUlEQVR42u2c27HDIAwFgQaow/0XQwf+dwW+Hdwkw0NH0u63x0nOSih4GJcCAABZqSc/7Hme99M1vfeKAIPgs4qoasFnE1FVg88ionkIf+d9QwnYHVJECc1bONEkNI+hRJLQCvgWYFWNUbqADvAswLoKI3QBHeBVgEr1ee8COgABuaneWv++74/XXNdVEXA4dK8ypAXMBO9FhOwMWBl+KaWMMV4EGIWvLKFlCV9VwtS6uHoO7A5fcV7ICFAJ/7SM6ZuvkKAa/gkR5jPAQ/g7Z8e0gEwn2XZIaFS/rYQlArKd51wpYVkHIEFgCfpFgsflZ4eE5TMgWydIDuHee/1PRITql9mIfbtZixz6zCZt+9/QMcZLxRsJUH0Gn0IA4RsKIHxDAYQvNoThoACqnw4wYabwEEAHIACiCPB0KJYOgD0CMnaB3NNQliKBJSiLhNnf2ZS/XPTwSzn4yrJojylWFZdJhXqWwXwDAAAAAAAAAMf8AT0C0cwc2byrAAAAAElFTkSuQmCC">Partly cloudy</td><td class="forecast">Max 23°C</td><td class="forecast">40% chance of rain</td></tr></table></div>
 </div>
+<script>
+(function () {
+  var stop = new Date('2026-12-13T07:40:00Z').getTime();
+  if (Date.now() >= stop) return;
+  var marker = document.getElementById('joan-refresh-test');
+  if (marker) marker.textContent = 'TEST ' + new Date().toISOString().slice(11, 19);
+  setTimeout(function () { if (Date.now() < stop) window.location.reload(); }, 5000);
+}());
+</script>
 </body>
 </html>
