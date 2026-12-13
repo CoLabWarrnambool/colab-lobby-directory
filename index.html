@@ -57,7 +57,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
 .weather-row .now-image{width:5.5em;height:1.2em;margin:0;vertical-align:middle}
 </style>
 <link rel="preconnect" href="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site" crossorigin>
-<script id="colab-temperature-start" src="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature-start.js" crossorigin="anonymous" defer blocking="render"></script>
+<script id="colab-temperature-start" src="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/airport-temperature.js" crossorigin="anonymous" defer blocking="render"></script>
 <script>
 (function () {
   var start=document.getElementById('colab-temperature-start');
@@ -89,7 +89,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
     <li>Warrnambool Finance Co.</li>
   </ul>
 </main>
-<div class="footer weather-row" aria-label="Daily forecast" data-forecast-date="2026-12-14"><table role="presentation"><tr><td><time id="directory-date"></time> <span aria-hidden="true">·</span> <time id="directory-clock" class="clock" aria-label="Warrnambool local time"></time></td><td class="forecast" hidden><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABECAYAAAB+pTAYAAABcUlEQVR42u2c27HDIAwFgQaow/0XQwf+dwW+Hdwkw0NH0u63x0nOSih4GJcCAABZqSc/7Hme99M1vfeKAIPgs4qoasFnE1FVg88ionkIf+d9QwnYHVJECc1bONEkNI+hRJLQCvgWYFWNUbqADvAswLoKI3QBHeBVgEr1ee8COgABuaneWv++74/XXNdVEXA4dK8ypAXMBO9FhOwMWBl+KaWMMV4EGIWvLKFlCV9VwtS6uHoO7A5fcV7ICFAJ/7SM6ZuvkKAa/gkR5jPAQ/g7Z8e0gEwn2XZIaFS/rYQlArKd51wpYVkHIEFgCfpFgsflZ4eE5TMgWydIDuHee/1PRITql9mIfbtZixz6zCZt+9/QMcZLxRsJUH0Gn0IA4RsKIHxDAYQvNoThoACqnw4wYabwEEAHIACiCPB0KJYOgD0CMnaB3NNQliKBJSiLhNnf2ZS/XPTwSzn4yrJojylWFZdJhXqWwXwDAAAAAAAAAMf8AT0C0cwc2byrAAAAAElFTkSuQmCC">Partly cloudy</td><td class="forecast" hidden>20% chance of rain</td><td class="forecast" hidden>Max 21°C</td><td id="forecast-unavailable" class="forecast-unavailable" colspan="3">Forecast not yet updated</td><td id="temp-now" class="now-reading"><img class="now-image" src="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature.svg" width="110" height="24" loading="eager" fetchpriority="high" alt="" onerror="this.style.visibility='hidden'"></td></tr></table></div>
+<div class="footer weather-row" aria-label="Daily forecast" data-forecast-date="2026-12-14"><table role="presentation"><tr><td><time id="directory-date"></time> <span aria-hidden="true">·</span> <time id="directory-clock" class="clock" aria-label="Warrnambool local time"></time></td><td class="forecast" hidden><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABECAYAAAB+pTAYAAABcUlEQVR42u2c27HDIAwFgQaow/0XQwf+dwW+Hdwkw0NH0u63x0nOSih4GJcCAABZqSc/7Hme99M1vfeKAIPgs4qoasFnE1FVg88ionkIf+d9QwnYHVJECc1bONEkNI+hRJLQCvgWYFWNUbqADvAswLoKI3QBHeBVgEr1ee8COgABuaneWv++74/XXNdVEXA4dK8ypAXMBO9FhOwMWBl+KaWMMV4EGIWvLKFlCV9VwtS6uHoO7A5fcV7ICFAJ/7SM6ZuvkKAa/gkR5jPAQ/g7Z8e0gEwn2XZIaFS/rYQlArKd51wpYVkHIEFgCfpFgsflZ4eE5TMgWydIDuHee/1PRITql9mIfbtZixz6zCZt+9/QMcZLxRsJUH0Gn0IA4RsKIHxDAYQvNoThoACqnw4wYabwEEAHIACiCPB0KJYOgD0CMnaB3NNQliKBJSiLhNnf2ZS/XPTwSzn4yrJojylWFZdJhXqWwXwDAAAAAAAAAMf8AT0C0cwc2byrAAAAAElFTkSuQmCC">Partly cloudy</td><td class="forecast" hidden>20% chance of rain</td><td class="forecast" hidden>Max 21°C</td><td id="forecast-unavailable" class="forecast-unavailable" colspan="3">Forecast not yet updated</td><td id="temp-now" class="now-reading"><img class="now-image" src="https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/airport-temperature.svg" width="110" height="24" loading="eager" fetchpriority="high" alt="" onerror="this.style.visibility='hidden'"></td></tr></table></div>
 </div>
 <script>
 (function () {
@@ -150,7 +150,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
   function backup(){
     if(requested||typeof fetch!=='function')return;
     requested=true;
-    fetch('https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/temperature',{credentials:'omit'}).then(function(res){
+    fetch('https://colab-lobby-display-test-e7b4.stevemyers.chatgpt.site/api/airport-temperature',{credentials:'omit'}).then(function(res){
       if(!res.ok)throw Error('Temperature unavailable');
       return res.json();
     }).then(function(data){paint(data.reading,'backup');}).catch(function(){});
