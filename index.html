@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>CoLab | Tenant directory</title>
+<script>
+// Only the lobby display URL opts into this reversible orientation workaround.
+if (/(?:^|[?&])joan-rotate=180(?:&|$)/.test(window.location.search)) {
+  document.documentElement.classList.add("joan-rotate-180");
+}
+</script>
 <style>
+html.joan-rotate-180 .wrap{-webkit-transform:rotate(180deg);transform:rotate(180deg);transform-origin:50% 50%}
 html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
 .wrap{box-sizing:border-box;position:relative;min-height:100vh;margin:0 auto;max-width:1600px;padding:4% 5.5% 3.4%;display:flex;flex-direction:column}
 .clock{font-weight:normal;letter-spacing:0;font-variant-numeric:tabular-nums}
