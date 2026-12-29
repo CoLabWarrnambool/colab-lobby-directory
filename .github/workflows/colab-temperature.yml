@@ -1,0 +1,65 @@
+name: CoLab temperature (validation)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate official Warrnambool reading and exact replacement
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import html, re, urllib.request, pathlib
+          from zoneinfo import ZoneInfo
+          url = 'https://www.bom.gov.au/places/vic/warrnambool/observations/warrnambool/'
+          with urllib.request.urlopen(url, timeout=30) as response:
+              if response.geturl() != url:
+                  raise RuntimeError('Unexpected BOM location')
+              page = response.read(2000000).decode('utf-8')
+          panels = re.findall(r'<div\b[^>]*\bclass=["\'][^"\']*\bobs-summary\b[^"\']*["\'][^>]*>\s*<h2\b[^>]*>(.*?)</h2>\s*<p\b[^>]*>(.*?)</p>', page, re.S | re.I)
+          if len(panels) != 1:
+              raise RuntimeError('Expected exactly one top observation panel')
+          def plain(source):
+              return ' '.join(html.unescape(re.sub(r'<[^>]+>', '', source)).split())
+          heading, reading = map(plain, panels[0])
+          if not heading.startswith('Latest Weather at '):
+              raise RuntimeError('Unexpected timestamp heading')
+          naive = dt.datetime.strptime(heading.removeprefix('Latest Weather at ').rstrip('.'), '%I:%M%p, %A %d %b %Y')
+          zone = ZoneInfo('Australia/Melbourne')
+          now = dt.datetime.now(dt.timezone.utc)
+          valid = set()
+          for fold in (0, 1):
+              candidate = naive.replace(tzinfo=zone, fold=fold).astimezone(dt.timezone.utc)
+              if candidate.astimezone(zone).replace(tzinfo=None) == naive and -90 <= (now-candidate).total_seconds() <= 3300:
+                  valid.add(candidate)
+          if len(valid) != 1:
+              raise RuntimeError('Stale, future or ambiguous observation')
+          observed = valid.pop()
+          m = re.fullmatch(r'Current Temperature\s+(-?\d+(?:\.\d+)?)\s*°C', reading)
+          if not m or not -20 <= float(m[1]) <= 60:
+              raise RuntimeError('Invalid temperature')
+          temp = float(m[1])
+          stamp = observed.strftime('%Y-%m-%dT%H:%M:%SZ')
+          source = pathlib.Path('index.html').read_text(encoding='utf-8')
+          cell = re.compile(r'<td id="temp-now" class="now-reading" data-observed-at="([^"\s]+)"><strong>Now</strong> (-?\d+(?:\.\d+)?)°C</td>')
+          matches = list(cell.finditer(source))
+          if len(matches) != 1:
+              raise RuntimeError('Expected exactly one precise temperature cell')
+          old = matches[0]
+          previous = dt.datetime.fromisoformat(old[1].replace('Z', '+00:00'))
+          if observed < previous:
+              raise RuntimeError('Observation older than checked-in value')
+          replacement = f'<td id="temp-now" class="now-reading" data-observed-at="{stamp}"><strong>Now</strong> {temp:.1f}°C</td>'
+          updated = source[:old.start()] + replacement + source[old.end():]
+          restored = updated[:old.start()] + old[0] + updated[old.start()+len(replacement):]
+          if restored != source:
+              raise RuntimeError('Unrelated content changed')
+          print(f'Validated official reading {temp:.1f} C at {stamp}; exactly one cell; no source or website changes.')
+          PY
