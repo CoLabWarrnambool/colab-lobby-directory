@@ -172,8 +172,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;font-family:Arial,Helvet
  function update(){
   var t=Date.now(),available=false;
   for(var i=0;i<entries.length;i++){var end=Date.parse(entries[i].getAttribute('data-event-ends'));entries[i].hidden=!isFinite(end)||t>=end;if(!entries[i].hidden)available=true;}
-  var showEvents=available&&Math.floor(t/30000)%2===0;
-  eventPanel.hidden=!showEvents;deskPanel.hidden=showEvents;
+  eventPanel.hidden=false;deskPanel.hidden=true;
  }
  update();setInterval(update,1000);
 })();
